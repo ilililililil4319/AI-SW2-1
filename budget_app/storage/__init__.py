@@ -2,6 +2,7 @@
 
 from .budgets import BudgetStore
 from .categories import DEFAULT_CATEGORIES, CategoryStore
+from .recurring import RecurringStore
 from .transactions import TransactionRepository
 
-__all__ = ["BudgetStore", "CategoryStore", "DEFAULT_CATEGORIES", "TransactionRepository"]
+__all__ = ["BudgetStore", "CategoryStore", "DEFAULT_CATEGORIES", "RecurringStore", "TransactionRepository"]
