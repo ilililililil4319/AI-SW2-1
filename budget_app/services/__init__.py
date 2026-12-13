@@ -4,6 +4,10 @@ from .backup import BackupService
 from .category import CategoryService
 from .csv_io import CSV_COLUMNS, CsvService, ImportResult
 from .ledger import LedgerService
+from .recurring import RecurringService
 from .report import ReportService
 
-__all__ = ["BackupService", "CategoryService", "CSV_COLUMNS", "CsvService", "ImportResult", "LedgerService", "ReportService"]
+__all__ = [
+    "BackupService", "CategoryService", "CSV_COLUMNS", "CsvService", "ImportResult",
+    "LedgerService", "RecurringService", "ReportService",
+]
