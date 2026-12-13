@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .config import DataPaths
-from .services import CategoryService, CsvService, LedgerService, ReportService
+from .services import BackupService, CategoryService, CsvService, LedgerService, ReportService
 from .storage import BudgetStore, CategoryStore, TransactionRepository
 from .storage.jsonl import ensure_file
 
@@ -24,6 +24,7 @@ class AppContext:
     report: ReportService
     category: CategoryService
     csv: CsvService
+    backup: BackupService
 
 
 def init_storage(paths: DataPaths) -> list[str]:
@@ -50,5 +51,6 @@ def build_app(data_dir: Path) -> tuple[AppContext, list[str]]:
         report=ReportService(repo, budgets),
         category=CategoryService(repo, categories),
         csv=CsvService(repo, categories),
+        backup=BackupService(paths),
     )
     return ctx, notices
