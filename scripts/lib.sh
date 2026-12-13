@@ -73,13 +73,13 @@ _exec() {
   {
     echo '```text'
     echo "\$ $cmd"
-    printf '%s\n' "$out"
+    [ -n "$out" ] && printf '%s\n' "$out"
     echo "(종료 코드 $code)"
     echo '```'
     echo
   } | mask >> "$LOG"
   echo "\$ $cmd"
-  printf '%s\n' "$out" | mask
+  [ -n "$out" ] && printf '%s\n' "$out" | mask
   echo "(종료 코드 $code)"
   return $code
 }
