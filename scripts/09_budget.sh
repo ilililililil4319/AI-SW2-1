@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# 09. budget 예산 (기능 요구사항 9)
+source "$(dirname "$0")/lib.sh"
+start_log 09_budget "09. budget (예산 설정 + 사용률 + 초과 경고)"
+use_data .demo/09
+run "$APP import --from samples/import.csv"
+section "예산 설정"
+run "$APP budget set --month 2024-01 --amount 500000"
+run "$APP summary --month 2024-01"
+section "예산을 줄이면 초과 경고"
+run "$APP budget set --month 2024-01 --amount 200000"
+run "$APP summary --month 2024-01"
+section "80% 이상이면 주의"
+run "$APP budget set --month 2024-02 --amount 220000"
+run "$APP summary --month 2024-02 --top 2"
+section "예산 목록과 저장 파일 (영구 저장)"
+run "$APP budget list"
+run "cat .demo/09/budgets.jsonl"
+section "잘못된 예산"
+try "$APP budget set --month 2024-01 --amount -100"
+try "$APP budget set --month 2024-1 --amount 100"
+check "초과 경고 문구" "$APP summary --month 2024-01 | grep -q '\\[경고\\] 예산을 24,000원 초과'"
+check "주의 문구 (95.9%)" "$APP summary --month 2024-02 | grep -q '\\[주의\\]'"
+check "같은 달은 덮어쓰기 (2024-01 한 줄)" "[ \$(grep -c 2024-01 .demo/09/budgets.jsonl) -eq 1 ]"
+check "사용률 44.8% (224,000 / 500,000)" "$APP budget set --month 2024-01 --amount 500000 >/dev/null && $APP summary --month 2024-01 | grep -q '사용률 44.8%'"
+finish

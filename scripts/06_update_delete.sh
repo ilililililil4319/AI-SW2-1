@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# 06. update / delete (기능 요구사항 6)
+source "$(dirname "$0")/lib.sh"
+start_log 06_update_delete "06. update(옵션 방식) / delete"
+use_data .demo/06
+run "$APP import --from samples/import.csv"
+note "update는 옵션 방식(안 A)으로 고정: update --id <id> [--date] [--type] [--category] [--amount] [--memo] [--tags]"
+section "update: 바꿀 항목만"
+run "$APP update --id TX-000004 --amount 13000 --memo 김밥"
+run "$APP update --id TX-000005 --tags ''"
+section "update 실패: 없는 id, 바꿀 항목 없음, 잘못된 값"
+try "$APP update --id TX-000999 --amount 1000"
+try "$APP update --id TX-000004"
+try "$APP update --id TX-000004 --date 2024-02-30"
+try "$APP update --id TX-000004 --category pet"
+section "delete"
+run "$APP delete --id TX-000001"
+try "$APP delete --id TX-000001"
+section "원자적 교체: 임시 파일에 쓴 뒤 os.replace"
+run "grep -n 'mkstemp\\|os.replace\\|unlink' budget_app/storage/jsonl.py"
+run "ls -a .demo/06"
+check "수정 반영 (13000, 김밥)" "grep -q '\"id\":\"TX-000004\".*\"amount\":13000.*\"memo\":\"김밥\"' .demo/06/transactions.jsonl"
+check "태그 지우기" "grep -q '\"id\":\"TX-000005\".*\"tags\":\\[\\]' .demo/06/transactions.jsonl"
+check "없는 id → 종료 코드 4" "$APP delete --id TX-000999; [ \$? -eq 4 ]"
+check "삭제 후 11건" "[ \$(wc -l < .demo/06/transactions.jsonl) -eq 11 ]"
+check "임시 파일(.tmp)이 남지 않음" "! ls -a .demo/06 | grep -q '\\.tmp'"
+finish
