@@ -1,0 +1,8 @@
+date,type,category,amount,memo,tags
+2024-03-01,expense,food,8000,정상 줄,meal
+2024-13-01,expense,food,8000,없는 월,
+2024-03-02,spend,food,8000,잘못된 타입,
+2024-03-03,expense,pet,8000,등록 안 된 카테고리,
+2024-03-04,expense,food,-500,음수 금액,
+2024-03-05,income,salary,abc,숫자 아님,
+2024-03-06,income,salary,50000,정상 줄 2,용돈
