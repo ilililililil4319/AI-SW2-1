@@ -2,8 +2,8 @@
 
 from types import ModuleType
 
-from . import add, delete, list_cmd, search, update
+from . import add, budget, category, delete, list_cmd, search, summary, update
 
 COMMANDS: list[ModuleType] = [
-    add, list_cmd, search, update, delete,
+    add, list_cmd, search, summary, budget, category, update, delete,
 ]
