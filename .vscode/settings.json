@@ -1,0 +1,5 @@
+{
+  "python.analysis.typeCheckingMode": "basic",
+  "files.exclude": { "**/__pycache__": true, ".demo": true },
+  "terminal.integrated.defaultProfile.windows": "Ubuntu (WSL)"
+}
