@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# 11. import / export CSV (기능 요구사항 11)
+source "$(dirname "$0")/lib.sh"
+start_log 11_import_export "11. import / export (CSV)"
+use_data .demo/11
+rm -f .demo/export-2024-01.csv .demo/export-feb.csv
+section "가져올 CSV (스키마: date,type,category,amount,memo,tags)"
+run "cat samples/import.csv"
+section "import"
+run "$APP import --from samples/import.csv"
+section "잘못된 줄이 섞인 CSV: 올바른 줄만 가져오고 이유 표시"
+run "cat samples/import_bad.csv"
+run "$APP import --from samples/import_bad.csv --dry-run"
+run "$APP import --from samples/import_bad.csv"
+section "export --month"
+run "$APP export --out .demo/export-2024-01.csv --month 2024-01"
+run "cat .demo/export-2024-01.csv"
+section "export --from/--to"
+run "$APP export --out .demo/export-feb.csv --from 2024-02-01 --to 2024-02-29"
+section "export 실패: 기간 없음, 이미 있는 파일"
+try "$APP export --out .demo/x.csv"
+try "$APP export --out .demo/export-2024-01.csv --month 2024-01"
+run "$APP export --out .demo/export-2024-01.csv --month 2024-01 --force"
+section "import 실패: 없는 파일, 헤더가 틀린 파일"
+try "$APP import --from samples/none.csv"
+try "printf 'day,kind,money\n1,2,3\n' > .demo/wrong.csv && $APP import --from .demo/wrong.csv"
+section "왕복 확인: 내보낸 파일을 새 폴더에 가져오기"
+run "$APP --data-dir .demo/11-copy import --from .demo/export-2024-01.csv"
+run "$APP --data-dir .demo/11-copy summary --month 2024-01"
+check "import 12건" "[ \$(head -12 .demo/11/transactions.jsonl | wc -l) -eq 12 ]"
+check "잘못된 줄 5개 건너뜀, 2개만 추가 (총 14건)" "[ \$(wc -l < .demo/11/transactions.jsonl) -eq 14 ]"
+check "export 헤더 고정" "head -1 .demo/export-2024-01.csv | grep -qx 'date,type,category,amount,memo,tags'"
+check "export 2024-01 → 7건 + 헤더" "[ \$(wc -l < .demo/export-2024-01.csv) -eq 8 ]"
+check "UTF-8 (BOM 없음)" "! head -c3 .demo/export-2024-01.csv | grep -q \$'\\xef\\xbb\\xbf'"
+check "왕복 후 요약이 같음 (지출 224,000원)" "$APP --data-dir .demo/11-copy summary --month 2024-01 | grep -q '총 지출: 224,000원'"
+rm -rf .demo/11-copy
+finish

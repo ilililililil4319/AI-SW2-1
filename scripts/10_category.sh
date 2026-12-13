@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# 10. category 관리 (기능 요구사항 10)
+source "$(dirname "$0")/lib.sh"
+start_log 10_category "10. category (add / list / remove)"
+use_data .demo/10
+run "$APP import --from samples/import.csv"
+section "목록 (사용 건수 포함)"
+run "$APP category list"
+section "추가: 대화형, 옵션"
+run "printf 'cafe\n' | $APP category add"
+run "$APP category add --name 식비"
+try "$APP category add --name food"
+try "$APP category add --name '음식 비'"
+section "삭제: 안 쓰는 카테고리"
+run "$APP category remove --name 식비"
+section "삭제: 쓰는 거래가 있으면 막음"
+try "$APP category remove --name food"
+section "삭제: 대체 카테고리로 옮기며 삭제 (--replace)"
+run "$APP category remove --name etc --replace cafe"
+run "$APP search --category cafe"
+run "$APP category list"
+section "등록 안 된 카테고리로 거래 추가 → 다시 묻기"
+run "printf '2024-03-01\nexpense\netc\ncafe\n4500\n커피\n\n' | $APP add"
+check "사용 중 카테고리 삭제 막힘 (종료 코드 1)" "$APP category remove --name food; [ \$? -eq 1 ]"
+check "etc 거래 2건이 cafe로 이동" "[ \$(grep -c '\"category\":\"cafe\"' .demo/10/transactions.jsonl) -eq 3 ]"
+check "etc는 목록에서 사라짐" "! grep -q '\"etc\"' .demo/10/categories.jsonl"
+check "중복 추가 막힘" "! $APP category add --name cafe"
+finish
