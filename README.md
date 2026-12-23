@@ -14,20 +14,7 @@ Python 표준 라이브러리만으로 만든 콘솔 가계부입니다. 수입�
 - 📸 스크린샷: [docs/screenshots/](docs/screenshots/)
 - 🛠 환경 세팅: [docs/SETUP.md](docs/SETUP.md)
 
-```text
-$ python3 -m budget_app summary --month 2024-01 --top 3
-[2024-01 요약] 거래 7건
-총 수입: 3,000,000원
-총 지출: 224,000원
-잔액: 2,776,000원
-예산: 200,000원 (사용률 112.0%)
-[경고] 예산을 24,000원 초과했습니다!
-
-지출 TOP 3
-1) rent       150,000원  (67.0%)
-2) food        39,000원  (17.4%)
-3) transport   20,000원  (8.9%)
-```
+<a href="docs/screenshots/summary.png"><img src="docs/screenshots/summary.png" alt="summary 실행 화면: 예산 사용률 112%, 초과 경고, 지출 TOP 3" width="720"></a>
 
 ## 목차
 
@@ -446,7 +433,9 @@ $ python3 -m budget_app category list
 [저장 완료] id=TX-000003
 ```
 
-📸 직접 실행: ⏳ `add.png` (키보드로 입력, 날짜 오류 한 번 포함)
+📸 직접 실행 (노트북, 내 `data/`): 날짜를 일부러 틀린 뒤 다시 입력
+
+<img src="docs/screenshots/add.png" alt="add 대화형 입력: 날짜 오류 후 재입력, 저장 완료" width="720">
 
 ### 12-5. list: 최신순, 스트리밍 (요구사항 5)
 
@@ -462,7 +451,9 @@ TX-000010 | 2024-02-05 | expense | rent      | 150,000 | 월세          | 고�
 (3건 표시, 최신순, 최대 3건)
 ```
 
-📸 직접 실행: ⏳ `list.png`
+📸 직접 실행 (노트북, 내 `data/`): 오늘 넣은 거래 2건이 맨 위, 한글 메모가 있어도 세로줄이 맞음
+
+<img src="docs/screenshots/list.png" alt="list --limit 5 실행 화면" width="720">
 
 ### 12-6. update / delete (요구사항 6)
 
@@ -510,7 +501,7 @@ $ python3 -m budget_app budget list
 2024-02 | 220,000원 | 211,000원 |  95.9% | 주의
 ```
 
-📸 직접 실행: ⏳ `summary.png` (예산 설정 후 summary)
+📸 직접 실행: 맨 위 대표 사진 ([summary.png](docs/screenshots/summary.png), 예산 200,000원 설정 후 summary)
 
 ### 12-10. category (요구사항 10)
 
